@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+python-dotenv
+supabase
+faiss-cpu
+langchain
+sentence-transformers
+google-generativeai
+numpy
+pydantic

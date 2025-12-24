@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RAG API Browser Test</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+    }
+    .container {
+      background: white;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    }
+    h1 {
+      color: #667eea;
+      border-bottom: 3px solid #667eea;
+      padding-bottom: 10px;
+    }
+    h2 {
+      color: #764ba2;
+      margin-top: 30px;
+    }
+    .test-section {
+      background: #f8f9fa;
+      border-left: 4px solid #667eea;
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 4px;
+    }
+    .success {
+      color: #28a745;
+      font-weight: bold;
+    }
+    .error {
+      color: #dc3545;
+      font-weight: bold;
+    }
+    .warning {
+      color: #ffc107;
+      font-weight: bold;
+    }
+    .info {
+      color: #17a2b8;
+    }
+    button {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin: 10px 5px;
+      transition: transform 0.2s;
+    }
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    pre {
+      background: #2d3748;
+      color: #e2e8f0;
+      padding: 15px;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-size: 13px;
+    }
+    .result-box {
+      border: 2px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 15px;
+      margin: 10px 0;
+      background: white;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-right: 5px;
+    }
+    .badge-success { background: #d4edda; color: #155724; }
+    .badge-error { background: #f8d7da; color: #721c24; }
+    .badge-info { background: #d1ecf1; color: #0c5460; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔬 RAG API Browser Diagnostic Tool</h1>
+    <p class="info">This tool tests your RAG API connection directly from the browser, just like your results page does.</p>
+    
+    <div class="test-section">
+      <h2>📋 Configuration</h2>
+      <div id="config-results">
+        <p><strong>Note:</strong> Environment variables are injected at build time. If you just added NEXT_PUBLIC_RAG_API_URL, you need to restart your dev server.</p>
+        <button onclick="checkConfig()">Check Configuration</button>
+      </div>
+    </div>
+
+    <div class="test-section">
+      <h2>🏥 Health Check</h2>
+      <div id="health-results">
+        <button onclick="testHealthCheck()">Run Health Check</button>
+      </div>
+    </div>
+
+    <div class="test-section">
+      <h2>🔬 RAG Query Test</h2>
+      <div id="rag-results">
+        <button onclick="testRAGQuery()">Test RAG Query</button>
+      </div>
+    </div>
+
+    <div class="test-section">
+      <h2>🌐 Network Test</h2>
+      <div id="network-results">
+        <button onclick="testNetwork()">Test Network Connectivity</button>
+      </div>
+    </div>
+
+    <div class="test-section">
+      <h2>📊 Full Diagnostic</h2>
+      <button onclick="runAllTests()">Run All Tests</button>
+      <button onclick="clearResults()">Clear Results</button>
+    </div>
+  </div>
+
+  <script>
+    // Default URL (same as your code)
+    const DEFAULT_URL = "https://balaji0615-swasthyaparivaaran-api.hf.space";
+    let API_URL = DEFAULT_URL;
+
+    function log(elementId, message, type = 'info') {
+      const element = document.getElementById(elementId);
+      const timestamp = new Date().toLocaleTimeString();
+      const badge = type === 'success' ? '✅' : type === 'error' ? '❌' : type === 'warning' ? '⚠️' : 'ℹ️';
+      const html = `<div class="result-box"><span class="${type}">${badge} [${timestamp}]</span> ${message}</div>`;
+      element.innerHTML += html;
+    }
+
+    function clearResults() {
+      ['config-results', 'health-results', 'rag-results', 'network-results'].forEach(id => {
+        const element = document.getElementById(id);
+        element.innerHTML = element.querySelector('button') ? element.querySelector('button').outerHTML : '';
+      });
+    }
+
+    function checkConfig() {
+      const element = document.getElementById('config-results');
+      element.innerHTML = '<p><em>Checking configuration...</em></p>';
+      
+      // In a real Next.js app, this would be process.env.NEXT_PUBLIC_RAG_API_URL
+      // For this HTML test, we'll use a prompt
+      const envUrl = prompt("Enter your NEXT_PUBLIC_RAG_API_URL (or leave blank to use default):", DEFAULT_URL);
+      
+      if (envUrl && envUrl.trim()) {
+        API_URL = envUrl.trim();
+        log('config-results', `<strong>API URL Set:</strong> ${API_URL}`, 'success');
+      } else {
+        API_URL = DEFAULT_URL;
+        log('config-results', `<strong>Using Default:</strong> ${API_URL}`, 'warning');
+      }
+      
+      log('config-results', `<strong>Next Step:</strong> Click "Run Health Check" to test connectivity`, 'info');
+    }
+
+    async function testHealthCheck() {
+      const element = document.getElementById('health-results');
+      log('health-results', `Testing: ${API_URL}/health`, 'info');
+      
+      try {
+        const startTime = Date.now();
+        const response = await fetch(`${API_URL}/health`, {
+          method: 'GET',
+          headers: { 'Content-Type': 'application/json' }
+        });
+        const endTime = Date.now();
+        const duration = endTime - startTime;
+        
+        log('health-results', `<strong>Status:</strong> ${response.status} ${response.statusText}`, 
+            response.ok ? 'success' : 'error');
+        log('health-results', `<strong>Response Time:</strong> ${duration}ms`, 'info');
+        
+        if (response.ok) {
+          const data = await response.json();
+          log('health-results', `<strong>Response:</strong><pre>${JSON.stringify(data, null, 2)}</pre>`, 'success');
+          log('health-results', '🎉 <strong>Health check passed!</strong> API is accessible.', 'success');
+        } else {
+          const errorText = await response.text();
+          log('health-results', `<strong>Error Response:</strong><pre>${errorText}</pre>`, 'error');
+          log('health-results', '❌ <strong>Health check failed.</strong> API returned an error.', 'error');
+        }
+      } catch (error) {
+        log('health-results', `<strong>Exception:</strong> ${error.message}`, 'error');
+        log('health-results', `<strong>Error Type:</strong> ${error.name}`, 'error');
+        
+        if (error.message.includes('Failed to fetch')) {
+          log('health-results', 
+            '<strong>Possible Causes:</strong><ul>' +
+            '<li>API is not running or unreachable</li>' +
+            '<li>CORS issues (check browser console)</li>' +
+            '<li>Network connectivity problems</li>' +
+            '<li>Incorrect URL</li></ul>', 'error');
+        }
+      }
+    }
+
+    async function testRAGQuery() {
+      log('rag-results', '🔬 Testing RAG Query...', 'info');
+      
+      const testPayload = {
+        disorder: "Anxiety Disorder",
+        k: 3,
+        synthesize: true,
+        severity_filter: "moderate",
+        concept_filter: null
+      };
+      
+      log('rag-results', `<strong>Request Payload:</strong><pre>${JSON.stringify(testPayload, null, 2)}</pre>`, 'info');
+      log('rag-results', `<strong>Endpoint:</strong> ${API_URL}/query_rag`, 'info');
+      
+      try {
+        const startTime = Date.now();
+        const response = await fetch(`${API_URL}/query_rag`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(testPayload)
+        });
+        const endTime = Date.now();
+        const duration = endTime - startTime;
+        
+        log('rag-results', `<strong>Status:</strong> ${response.status} ${response.statusText}`, 
+            response.ok ? 'success' : 'error');
+        log('rag-results', `<strong>Response Time:</strong> ${duration}ms`, 'info');
+        
+        if (response.ok) {
+          const data = await response.json();
+          log('rag-results', `<strong>Success:</strong> ${data.success}`, data.success ? 'success' : 'error');
+          
+          if (data.success) {
+            log('rag-results', `<strong>Disorder:</strong> ${data.disorder}`, 'info');
+            log('rag-results', `<strong>Summary Length:</strong> ${data.summary?.length || 0} characters`, 'info');
+            log('rag-results', `<strong>Hits:</strong> ${data.hits?.length || 0} results`, 'info');
+            
+            if (data.summary) {
+              const preview = data.summary.substring(0, 300);
+              log('rag-results', `<strong>Summary Preview:</strong><pre>${preview}...</pre>`, 'success');
+            }
+            
+            if (data.error) {
+              log('rag-results', `<strong>API Error Message:</strong> ${data.error}`, 'warning');
+            }
+            
+            log('rag-results', '🎉 <strong>RAG Query Successful!</strong> API is working correctly.', 'success');
+          } else {
+            log('rag-results', `<strong>API Error:</strong> ${data.error || 'Unknown error'}`, 'error');
+            
+            if (data.error && data.error.includes('FAISS')) {
+              log('rag-results', 
+                '<strong>FAISS Index Missing:</strong><br>' +
+                'Your Hugging Face Space needs FAISS index files. See HUGGINGFACE_FAISS_FIX.md for instructions.', 
+                'warning');
+            }
+          }
+          
+          log('rag-results', `<strong>Full Response:</strong><pre>${JSON.stringify(data, null, 2)}</pre>`, 'info');
+        } else {
+          const errorText = await response.text();
+          log('rag-results', `<strong>Error Response:</strong><pre>${errorText}</pre>`, 'error');
+        }
+      } catch (error) {
+        log('rag-results', `<strong>Exception:</strong> ${error.message}`, 'error');
+        log('rag-results', `<strong>Stack:</strong><pre>${error.stack}</pre>`, 'error');
+      }
+    }
+
+    async function testNetwork() {
+      log('network-results', '🌐 Testing Network Connectivity...', 'info');
+      
+      const urls = [
+        { name: 'Google (baseline)', url: 'https://www.google.com' },
+        { name: 'Hugging Face', url: 'https://huggingface.co' },
+        { name: 'Your API', url: API_URL }
+      ];
+      
+      for (const test of urls) {
+        try {
+          const startTime = Date.now();
+          const response = await fetch(test.url, { method: 'HEAD', mode: 'no-cors' });
+          const endTime = Date.now();
+          log('network-results', 
+              `<strong>${test.name}:</strong> ✅ Reachable (${endTime - startTime}ms)`, 
+              'success');
+        } catch (error) {
+          log('network-results', 
+              `<strong>${test.name}:</strong> ❌ Unreachable - ${error.message}`, 
+              'error');
+        }
+      }
+    }
+
+    async function runAllTests() {
+      clearResults();
+      log('config-results', '🚀 Running full diagnostic suite...', 'info');
+      
+      checkConfig();
+      
+      await new Promise(resolve => setTimeout(resolve, 500));
+      await testHealthCheck();
+      
+      await new Promise(resolve => setTimeout(resolve, 500));
+      await testRAGQuery();
+      
+      await new Promise(resolve => setTimeout(resolve, 500));
+      await testNetwork();
+      
+      log('config-results', '✅ <strong>All tests completed!</strong>', 'success');
+    }
+
+    // Auto-check on load
+    window.onload = () => {
+      log('config-results', '👋 Welcome! Click "Check Configuration" to begin.', 'info');
+    };
+  </script>
+</body>
+</html>

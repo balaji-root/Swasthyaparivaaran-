@@ -1,0 +1,668 @@
+@import "tailwindcss";
+
+/* 🎨 SWASTHYAPARIVAARAN MODERN DESIGN SYSTEM - Design Tokens */
+
+/* Light theme (default) - Swasthyaparivaaran Calm & Therapeutic Colors */
+[data-theme="light"] {
+  /* Primary brand colors - Swasthyaparivaaran therapeutic purple */
+  --primary-purple: #8b5cf6;
+  --primary-dark: #6d28d9;
+  --primary-light: #a78bfa;
+  --accent-violet: #7c3aed;
+  --accent-pink: #d946ef;
+  
+  /* Core Brand Colors */
+  --primary-teal: #7bb3b0;
+  --primary-dark: #2a4a4d;
+  --primary-light: #a5d4d1;
+  
+  /* Background System */
+  --bg-primary: #f9f8f6;
+  --bg-secondary: #f1f0ed;
+  --bg-tertiary: #edeae6;
+  --bg-glass: rgba(255, 255, 255, 0.6);
+  --bg-overlay: rgba(255, 255, 255, 0.8);
+  
+  /* Legacy compatibility */
+  --bg: #f9f8f6;
+  --fg: #2a4a4d;
+  --fg-muted: #718096;
+  --border: rgba(123, 179, 176, 0.2);
+  --surface: rgba(255, 255, 255, 0.8);
+  --card: rgba(255, 255, 255, 0.6);
+  --card-strong: rgba(255, 255, 255, 0.8);
+  
+  /* Message & Chat Colors */
+  --chat-user: #7bb3b0;
+  --chat-ai: #faf6f0;
+  --chat-input: #ffffff;
+  
+  /* Text Hierarchy */
+  --text-primary: #2a4a4d;
+  --text-secondary: #4a5568;
+  --text-muted: #718096;
+  --text-light: #a0aec0;
+  --text-inverse: #ffffff;
+  
+  /* Accent Colors */
+  --accent: #7bb3b0;
+  --accent-2: #2a4a4d;
+  --accent-3: #5a9996;
+  --ring: rgba(123, 179, 176, 0.3);
+  
+  /* Shadows */
+  --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 2px 12px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 4px 20px rgba(0, 0, 0, 0.08);
+  --shadow-user: 0 4px 20px rgba(139, 92, 246, 0.3);
+  --shadow-glow: 0 0 30px rgba(139, 92, 246, 0.2);
+  
+  /* Background Gradients */
+  --bg-gradient-from: #f9f8f6;
+  --bg-gradient-via: #f1f0ed;
+  --bg-gradient-to: #edeae6;
+  
+  /* Scrollbar */
+  --scrollbar-track: rgba(255, 255, 255, 0.08);
+  --scrollbar-thumb: rgba(123, 179, 176, 0.32);
+  --scrollbar-thumb-hover: rgba(123, 179, 176, 0.5);
+  
+  /* Chat bubble colors */
+  --bubble-user-bg: linear-gradient(135deg, var(--primary-purple), var(--accent-violet));
+  --bubble-user-fg: white;
+  --bubble-ai-bg: var(--bg-secondary);
+  --bubble-ai-fg: var(--text-primary);
+}
+
+:root {
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* Dark theme - Swasthyaparivaaran Dark Mode */
+[data-theme="dark"] {
+  /* Core Brand Colors (adjusted for dark) */
+  --primary-teal: #5a9996;
+  --primary-dark: #1a3335;
+  --primary-light: #7bb3b0;
+  
+  /* Background System */
+  --bg-primary: #1a202c;
+  --bg-secondary: #2d3748;
+  --bg-tertiary: #374151;
+  --bg-glass: rgba(42, 74, 77, 0.4);
+  --bg-overlay: rgba(26, 32, 44, 0.9);
+  
+  /* Legacy compatibility */
+  --bg: #1a202c;
+  --fg: #e2e8f0;
+  --fg-muted: #a0aec0;
+  --border: rgba(123, 179, 176, 0.2);
+  --surface: rgba(42, 74, 77, 0.3);
+  --card: rgba(45, 55, 72, 0.6);
+  --card-strong: rgba(45, 55, 72, 0.8);
+  
+  /* Message & Chat Colors */
+  --chat-user: #5a9996;
+  --chat-ai: #2d3748;
+  --chat-input: #374151;
+  
+  /* Text Hierarchy */
+  --text-primary: #e2e8f0;
+  --text-secondary: #cbd5e0;
+  --text-muted: #a0aec0;
+  --text-light: #718096;
+  --text-inverse: #2a4a4d;
+  
+  /* Accent Colors */
+  --accent: #5a9996;
+  --accent-2: #7bb3b0;
+  --accent-3: #4a8885;
+  --ring: rgba(123, 179, 176, 0.4);
+  
+  /* Shadows */
+  --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 2px 12px rgba(0, 0, 0, 0.2);
+  --shadow-lg: 0 4px 20px rgba(0, 0, 0, 0.3);
+  --shadow-user: 0 1px 4px rgba(90, 153, 150, 0.3);
+  
+  /* Background Gradients */
+  --bg-gradient-from: #1a202c;
+  --bg-gradient-via: #2d3748;
+  --bg-gradient-to: #374151;
+  
+  /* Scrollbar */
+  --scrollbar-thumb: rgba(123, 179, 176, 0.4);
+  --scrollbar-thumb-hover: rgba(123, 179, 176, 0.6);
+  
+  /* Bubble colors */
+  --bubble-user-bg: #5a9996;
+  --bubble-user-fg: #ffffff;
+  --bubble-ai-bg: #2d3748;
+  --bubble-ai-fg: #e2e8f0;
+}
+
+/* 🎨 Typography System */
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 🎨 Gradient System */
+.bg-app-gradient {
+  background: linear-gradient(135deg, var(--bg-gradient-from) 0%, var(--bg-gradient-via) 50%, var(--bg-gradient-to) 100%);
+}
+
+.gradient-main {
+  background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 50%, var(--bg-tertiary) 100%);
+}
+
+.gradient-hero {
+  background: linear-gradient(135deg, var(--primary-purple), var(--accent-violet));
+}
+
+.gradient-accent {
+  background: linear-gradient(135deg, var(--primary-purple), var(--accent-violet));
+}
+
+.gradient-text {
+  background: var(--gradient-text);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientShift 3s ease infinite;
+}
+
+.gradient-accent-2 {
+  background: linear-gradient(45deg, var(--accent-3), var(--accent-2));
+}
+
+.gradient-subtle {
+  background: linear-gradient(135deg, rgba(123, 179, 176, 0.1), rgba(42, 74, 77, 0.05));
+}
+
+/* 🎭 Glassmorphism Effects */
+.glass-card {
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: var(--shadow-md);
+}
+
+.glass-nav {
+  background: var(--bg-overlay);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: var(--shadow-sm);
+}
+
+.glass-input {
+  background: var(--chat-input);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+}
+
+/* 🎨 Utility Classes */
+.bg-surface { background-color: var(--surface); }
+.bg-card { background-color: var(--card); }
+.bg-card-strong { background-color: var(--card-strong); }
+.text-default { color: var(--text-primary); }
+.text-muted { color: var(--text-muted); }
+.text-secondary { color: var(--text-secondary); }
+.border-default { border-color: var(--border); }
+.ring-accent { box-shadow: 0 0 0 3px var(--ring); }
+
+/* 🎭 Modern Shadows */
+.shadow-soft { box-shadow: var(--shadow-sm); }
+.shadow-medium { box-shadow: var(--shadow-md); }
+.shadow-large { box-shadow: var(--shadow-lg); }
+.shadow-user { box-shadow: var(--shadow-user); }
+
+/* 🔘 Button System */
+.btn-primary {
+  background: linear-gradient(45deg, var(--primary-teal), var(--primary-dark));
+  color: var(--text-inverse);
+  padding: 12px 24px;
+  border-radius: 9999px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  border: none;
+  cursor: pointer;
+  box-shadow: var(--shadow-user);
+}
+
+.btn-primary:hover {
+  transform: scale(1.05) translateY(-2px);
+  box-shadow: var(--shadow-glow);
+}
+
+.btn-secondary {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  padding: 8px 16px;
+  border-radius: 9999px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  transform: scale(1.05);
+  background: var(--bg-tertiary);
+}
+
+.btn-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.btn-icon:hover {
+  transform: scale(1.05);
+  background: var(--bg-tertiary);
+}
+
+/* 💬 Chat/Message Components */
+.message-user {
+  background: var(--bubble-user-bg);
+  color: var(--bubble-user-fg);
+  border-radius: 18px 18px 6px 18px;
+  padding: 12px 16px;
+  box-shadow: var(--shadow-user);
+  max-width: 75%;
+  margin-left: auto;
+}
+
+.message-ai {
+  background: var(--bubble-ai-bg);
+  color: var(--bubble-ai-fg);
+  border-radius: 18px 18px 18px 6px;
+  padding: 12px 16px;
+  box-shadow: var(--shadow-sm);
+  max-width: 75%;
+}
+
+.chat-input {
+  background: var(--chat-input);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 12px 16px;
+  resize: none;
+  transition: all 0.2s ease;
+  min-height: 48px;
+  max-height: 120px;
+  color: var(--text-primary);
+}
+
+.chat-input:focus {
+  outline: none;
+  border-color: var(--primary-teal);
+  box-shadow: 0 0 0 3px var(--ring);
+}
+
+/* 🎭 Animation System */
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-6px);
+  }
+  60% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+.animate-bounce {
+  animation: bounce 1s infinite;
+}
+
+.animate-bounce-delayed-1 {
+  animation: bounce 1s infinite;
+  animation-delay: 0.1s;
+}
+
+.animate-bounce-delayed-2 {
+  animation: bounce 1s infinite;
+  animation-delay: 0.2s;
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(139, 92, 246, 0.1),
+    transparent
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradientShift 3s ease infinite;
+}
+
+.animate-slideInUp {
+  animation: slideInUp 0.5s ease-out;
+}
+
+.animate-slideInLeft {
+  animation: slideInLeft 0.5s ease-out;
+}
+
+.animate-slideInRight {
+  animation: slideInRight 0.5s ease-out;
+}
+
+.animate-pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.stagger-1 {
+  animation-delay: 0.1s;
+}
+
+.stagger-2 {
+  animation-delay: 0.2s;
+}
+
+.stagger-3 {
+  animation-delay: 0.3s;
+}
+
+.stagger-4 {
+  animation-delay: 0.4s;
+}
+
+.stagger-5 {
+  animation-delay: 0.5s;
+}
+
+.animate-slideIn {
+  animation: slideIn 0.3s ease-out;
+}
+
+.hover-scale {
+  transition: transform 0.2s ease;
+}
+
+.hover-scale:hover {
+  transform: scale(1.05) translateY(-2px);
+  box-shadow: var(--shadow-glow);
+}
+
+.hover-lift {
+  transition: all 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* 🎨 Visual Effects */
+.elevation-0 { box-shadow: 0 0 0 1px var(--border) inset; }
+.elevation-1 { box-shadow: 0 1px 1px rgba(0,0,0,0.04), 0 2px 6px rgba(0,0,0,0.06); }
+.elevation-2 { box-shadow: 0 2px 6px rgba(0,0,0,0.06), 0 8px 24px rgba(0,0,0,0.08); }
+.soft-blur { 
+  backdrop-filter: saturate(140%) blur(8px); 
+  -webkit-backdrop-filter: saturate(140%) blur(8px); 
+}
+.focus-outline { 
+  outline: none; 
+  box-shadow: 0 0 0 2px var(--ring); 
+}
+.rounded-apple { border-radius: 16px; }
+.rounded-apple-lg { border-radius: 20px; }
+.divider { height: 1px; background: var(--border); }
+
+/* 🌐 Global Scrollbar Styling */
+
+html,
+body {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+html::-webkit-scrollbar-track,
+body::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+  border-radius: 9999px;
+}
+
+html::-webkit-scrollbar-thumb,
+body::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(123,179,176,0.6), rgba(90,153,150,0.7));
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+html::-webkit-scrollbar-thumb:hover,
+body::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(123,179,176,0.8), rgba(66,123,120,0.85));
+}
+
+/* 📱 Scrollbar Styling for local scroll areas */
+
+.scroll-area {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+.scroll-area::-webkit-scrollbar { 
+  width: 6px; 
+  height: 6px; 
+}
+
+.scroll-area::-webkit-scrollbar-track { 
+  background: transparent; 
+}
+
+.scroll-area::-webkit-scrollbar-thumb { 
+  background-color: var(--scrollbar-thumb); 
+  border-radius: 9999px; 
+}
+
+.scroll-area::-webkit-scrollbar-thumb:hover { 
+  background-color: var(--scrollbar-thumb-hover); 
+}
+
+/* 📱 Mobile Optimizations */
+@media (max-width: 768px) {
+  /* Improve touch targets */
+  button, a, input, select, textarea {
+    min-height: 44px; /* iOS recommended touch target size */
+  }
+  
+  /* Better mobile button spacing */
+  .btn-primary, .btn-secondary {
+    padding: 14px 24px;
+  }
+  
+  /* Reduce animations on mobile for performance */
+  .hover-scale:active {
+    transform: scale(0.98);
+  }
+  
+  .hover-lift:active {
+    transform: translateY(1px);
+  }
+  
+  /* Disable hover effects on touch devices */
+  @media (hover: none) and (pointer: coarse) {
+    .hover-scale:hover {
+      transform: none;
+      box-shadow: var(--shadow-md);
+    }
+    
+    .hover-lift:hover {
+      transform: none;
+      box-shadow: var(--shadow-md);
+    }
+  }
+  
+  /* Mobile-friendly scrollbar */
+  .scroll-area::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+}
+
+/* Touch-specific improvements */
+.touch-manipulation {
+  touch-action: manipulation; /* Prevents double-tap zoom */
+  -webkit-tap-highlight-color: transparent; /* Removes tap highlight on iOS */
+}
+
+/* Safe area padding for notched devices */
+@supports (padding: max(0px)) {
+  .safe-top {
+    padding-top: max(env(safe-area-inset-top), 16px);
+  }
+  
+  .safe-bottom {
+    padding-bottom: max(env(safe-area-inset-bottom), 16px);
+  }
+}
+
+/* Prevent text size adjustment on iOS */
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Smooth scrolling for better mobile experience */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Mobile-friendly input styling */
+@media (max-width: 768px) {
+  input, select, textarea {
+    font-size: 16px; /* Prevents zoom on iOS when focusing */
+  }
+}
+

@@ -1,0 +1,32 @@
+# Python RAG Environment (deploy separately to Railway/Render)
+rag/
+rag_api/
+__pycache__/
+*.py
+*.pyc
+requirements.txt
+test_rag_fix.py
+
+# Python virtual environments
+venv/
+env/
+.env
+.venv/
+
+# Test files
+test-*.js
+*.test.js
+*.test.tsx
+
+# Documentation (not needed in production)
+*.md
+!README.md
+
+# Development files
+.vscode/
+.git/
+
+# Already ignored by default, but ensuring
+node_modules/
+.next/
+.DS_Store
