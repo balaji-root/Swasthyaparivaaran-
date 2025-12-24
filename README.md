@@ -4,7 +4,7 @@
 
 > **Swasthyaparivaaran** is an advanced, AI-powered mental health assessment and wellness platform designed to provide compassionate, evidence-based mental health support. Built with modern web technologies and powered by Google Gemini AI, this platform offers comprehensive mental health screening, personalized wellness analysis, and AI-driven companion support.
 
-[![Deploy with Vercel](https://vercel.com/button)](https://swasthyaparivaaran.vercel.app/)
+[![live link](https://vercel.com/button)](https://swasthyaparivaaran.vercel.app/)
 
 ---
 
